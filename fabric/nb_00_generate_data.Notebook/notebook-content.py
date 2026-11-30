@@ -44,14 +44,14 @@
 
 # ---------------------------------------------------------------- Paramètres
 import os
-from datetime import date, timedelta
+from datetime import date
 
 import numpy as np
 import pandas as pd
 
 SEED = 42
 DATE_DEBUT = date(2025, 1, 1)
-DATE_FIN = date.today() - timedelta(days=1)       # jusqu'à hier : le flux temps réel prendra le relais
+DATE_FIN = date(2026,11,25)      # jusqu'à hier : le flux temps réel prendra le relais
 N_TRANSACTIONS = 3_000_000                         # volume cible (hors fraude injectée)
 N_CLIENTS = 50_000
 N_AGENTS = 1_500
