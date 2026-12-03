@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: silver
+    description: "Tables Silver du Lakehouse lh_mobile_money, produites par le notebook nb_02_transform_silver."
+    database: lh_mobile_money
+    schema: dbo
+    tables:
+      - name: silver_transactions
+        description: "Transactions dédoublonnées, typées et normalisées ; une ligne par transaction."
+      - name: silver_transactions_rejets
+        description: "Transactions mises en quarantaine (montant manquant…), avec leur motif."
+      - name: silver_clients
+      - name: silver_agents
+      - name: silver_marchands
+      - name: silver_zones

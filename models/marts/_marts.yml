@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: fact_transactions
+    description: "Table de faits des transactions valides : une ligne par transaction (grain), montants en francs CFA."
+    columns:
+      - name: transaction_id
+        description: "Identifiant de la transaction (clé de la table de faits)."
+        data_tests: [unique, not_null]
+      - name: date_transaction
+        description: "Jour de la transaction, tiré de son horodatage (pas du fichier de livraison)."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_jour
+      - name: client_id
+        description: "Client émetteur ; « INCONNU » si absent du référentiel."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_client')
+                field: client_id
+      - name: destinataire_client_id
+        description: "Client destinataire, renseigné pour les transferts."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_client')
+                field: client_id
+      - name: agent_id
+        description: "Agent, renseigné pour les dépôts et retraits."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_agent')
+                field: agent_id
+      - name: marchand_id
+        description: "Marchand ou facturier, renseigné pour les paiements."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_marchand')
+                field: marchand_id
+      - name: type_operation
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["depot", "retrait", "transfert", "paiement_marchand", "paiement_facture", "achat_credit"]
+      - name: canal
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["agent", "application", "ussd"]
+      - name: statut
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["reussie", "echouee"]
+      - name: montant
+        description: "Montant de la transaction (FCFA)."
+        data_tests: [not_null]
+
+  - name: dim_client
+    description: "Un client par ligne, avec les attributs de sa zone, plus le membre « INCONNU »."
+    columns:
+      - name: client_id
+        data_tests: [unique, not_null]
+
+  - name: dim_agent
+    description: "Un agent par ligne, avec les attributs de sa zone."
+    columns:
+      - name: agent_id
+        data_tests: [unique, not_null]
+
+  - name: dim_marchand
+    description: "Un marchand ou facturier par ligne, avec les attributs de sa zone."
+    columns:
+      - name: marchand_id
+        data_tests: [unique, not_null]
+
+  - name: dim_date
+    description: "Calendrier : un jour par ligne entre date_debut et date_fin."
+    columns:
+      - name: date_jour
+        data_tests: [unique, not_null]

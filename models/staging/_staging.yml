@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Vue sur silver_transactions, sans les colonnes techniques."
+  - name: stg_clients
+    description: "Vue sur silver_clients."
+    columns:
+      - name: client_id
+        data_tests: [unique, not_null]
+  - name: stg_agents
+    description: "Vue sur silver_agents."
+    columns:
+      - name: agent_id
+        data_tests: [unique, not_null]
+  - name: stg_marchands
+    description: "Vue sur silver_marchands."
+    columns:
+      - name: marchand_id
+        data_tests: [unique, not_null]
+  - name: stg_zones
+    description: "Vue sur silver_zones."
+    columns:
+      - name: zone_code
+        data_tests: [unique, not_null]
